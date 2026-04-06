@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Upload video</h1><div class="small">Keep the full logbook metadata so every post feeds your profile, missions, rarity tags, and airport pages.</div></div>
+<form method="post" enctype="multipart/form-data" class="card">
+  <label>Video file</label><input type="file" name="video" required>
+  <label>Thumbnail</label><input type="file" name="thumbnail">
+  <input name="title" placeholder="Leave blank for auto-title">
+  <textarea name="description" placeholder="Write a short caption, weather note, or spotting context"></textarea>
+  <div class="form-grid">
+    <div><input name="airport" placeholder="Airport code, e.g. ICN" required></div>
+    <div><input name="runway" placeholder="Runway, e.g. RWY33L"></div>
+    <div><input name="aircraft_type" placeholder="Aircraft type, e.g. B737"></div>
+    <div><input name="airline" placeholder="Airline"></div>
+    <div><input name="registration" placeholder="Registration"></div>
+    <div><input name="livery" placeholder="Livery"></div>
+    <div><input name="spotting_time" placeholder="Spotting time"></div>
+    <div><input name="tags" placeholder="Tags"></div>
+  </div>
+  <div class="checkbox-grid">
+    <label class="inline"><input type="checkbox" name="slow_motion"> Slow motion</label>
+    <label class="inline"><input type="checkbox" name="landing_highlight"> Landing highlight</label>
+    <label class="inline"><input type="checkbox" name="engine_sound_highlight"> Engine sound highlight</label>
+  </div>
+  <button type="submit">Publish upload</button>
+</form>
+{% endblock %}

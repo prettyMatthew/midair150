@@ -1,0 +1,42 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Operations dashboard</h1><div class="small">Moderation, reports, and account controls.</div></div>
+<div class="grid tight">
+  <div class="card"><strong>Users</strong><div>{{ user_count }}</div></div>
+  <div class="card"><strong>Videos</strong><div>{{ video_count }}</div></div>
+  <div class="card"><strong>Open reports</strong><div>{{ report_count }}</div></div>
+  <div class="card"><strong>Unread alerts</strong><div>{{ unread_notifications }}</div></div>
+</div>
+<div class="card">
+  <div class="section-title"><h2>Report queue</h2><span>Open moderation cases</span></div>
+  {% for report in open_reports %}
+    <div class="card">
+      <div><strong>#{{ report.id }}</strong> · {{ report.reason }}</div>
+      <div class="small">Reporter {{ report.reporter.username }} · Target {{ report.video.title if report.video else 'Deleted video' }}</div>
+      <div class="row">
+        <form method="post" action="{{ url_for('admin_bp.close_report', report_id=report.id) }}"><button class="secondary">Close report</button></form>
+        <form method="post" action="{{ url_for('admin_bp.delete_reported_video', report_id=report.id) }}"><button class="danger">Delete video</button></form>
+      </div>
+    </div>
+  {% else %}<div class="panel-note">No open reports.</div>{% endfor %}
+</div>
+<div class="card">
+  <div class="section-title"><h2>User management</h2><span>Suspension controls</span></div>
+  {% for user in active_users %}
+    <div class="card">
+      <div class="split"><strong>{{ user.username }}</strong><span class="pill">{{ 'ADMIN' if user.is_admin else ('ACTIVE' if user.is_active_user else 'SUSPENDED') }}</span></div>
+      <div class="small">{{ user.email }}</div>
+      {% if not user.is_admin %}
+        {% if user.is_active_user %}
+        <form method="post" action="{{ url_for('admin_bp.suspend_user', user_id=user.id) }}">
+          <input name="reason" placeholder="Suspension reason">
+          <button class="danger">Suspend user</button>
+        </form>
+        {% else %}
+        <div class="small">Reason: {{ user.suspension_reason }}</div>
+        <form method="post" action="{{ url_for('admin_bp.unsuspend_user', user_id=user.id) }}"><button>Restore user</button></form>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

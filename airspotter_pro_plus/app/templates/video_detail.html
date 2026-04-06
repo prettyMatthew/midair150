@@ -1,0 +1,54 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card">
+  <div class="pagehead">
+    <div>
+      <h1>{{ video.title }}</h1>
+      <div class="small">{{ video.airport }} · {{ video.runway }} · {{ video.aircraft_type }} · {{ video.airline }}</div>
+    </div>
+    <div class="meta"><span class="pill">{{ video.rarity }}</span><span class="pill">{{ video.views }} views</span><span class="pill">{{ video.likes_count }} likes</span><span class="pill">{{ video.comments_count }} comments</span></div>
+  </div>
+  {% if video.thumbnail %}<img class="thumb" src="{{ media_url(video.thumbnail) }}" alt="thumbnail">{% endif %}
+  {% if video.filename %}<video controls preload="metadata" src="{{ media_url(video.filename) }}"></video>{% endif %}
+  <p>{{ video.description }}</p>
+  <div class="small">Uploader: <a href="{{ url_for('main.profile', username=video.user.username) }}">{{ video.user.username }}</a></div>
+  {% if current_user.is_authenticated %}
+  <div class="row" style="margin-top:10px;">
+    <form method="post" action="{{ url_for('videos.like', video_id=video.id) }}"><button>{{ 'Unlike' if user_liked else 'Like' }}</button></form>
+    {% if current_user.id == video.user_id or current_user.is_admin %}<a class="btn secondary" href="{{ url_for('videos.edit', video_id=video.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('videos.delete', video_id=video.id) }}" onsubmit="return confirm('Delete this video?');"><button class="danger">Delete</button></form>{% endif %}
+  </div>
+  <form method="post" action="{{ url_for('videos.report', video_id=video.id) }}" style="margin-top:12px;">
+    <input name="reason" placeholder="Reason for report">
+    <button class="secondary">Send report</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="section-title"><h2>Comments</h2><span>Discussion stays attached to the clip</span></div>
+  {% if current_user.is_authenticated %}
+  <form method="post">
+    <textarea name="body" placeholder="Write a comment"></textarea>
+    <button>Post comment</button>
+  </form>
+  {% endif %}
+  {% for comment in video.comments|sort(attribute='created_at', reverse=True) %}
+    <div class="card">
+      <strong>{{ comment.user.username }}</strong>
+      <div>{{ comment.body }}</div>
+      <div class="small">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+      {% if current_user.is_authenticated and (current_user.id == comment.user_id or current_user.is_admin) %}
+      <form method="post" action="{{ url_for('videos.comment_edit', video_id=video.id, comment_id=comment.id) }}">
+        <textarea name="body">{{ comment.body }}</textarea>
+        <button class="secondary">Update comment</button>
+      </form>
+      <form method="post" action="{{ url_for('videos.comment_delete', video_id=video.id, comment_id=comment.id) }}" onsubmit="return confirm('Delete this comment?');">
+        <button class="danger">Delete comment</button>
+      </form>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="panel-note">No comments yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

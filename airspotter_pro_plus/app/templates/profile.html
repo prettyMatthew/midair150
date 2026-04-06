@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>@{{ profile_user.username }}</h1><div class="small">Level {{ profile_user.level }} · XP {{ profile_user.xp }}</div></div>
+<div class="grid tight">
+  <div class="card"><strong>Level</strong><div>{{ profile_user.level }}</div></div>
+  <div class="card"><strong>XP</strong><div>{{ profile_user.xp }}</div></div>
+  <div class="card"><strong>Uploads</strong><div>{{ videos|length }}</div></div>
+  <div class="card"><strong>Home airport</strong><div>{{ profile_user.home_airport or '-' }}</div></div>
+</div>
+<div class="section-title"><h2>Badges</h2><span>Progress markers and mission wins</span></div>
+<div class="grid">{% for ub in badges %}<div class="card"><strong>{{ ub.badge.code }}</strong><div class="small">Earned {{ ub.earned_at.strftime('%Y-%m-%d') }}</div></div>{% else %}<div class="card">No badges yet.</div>{% endfor %}</div>
+<div class="section-title"><h2>Uploads</h2><span>Full public logbook</span></div>
+<div class="grid">{% for video in videos %}<div class="card"><a class="card-title" href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div class="small">{{ video.airport }} · {{ video.aircraft_type }}</div></div>{% else %}<div class="card">No uploads yet.</div>{% endfor %}</div>
+{% endblock %}

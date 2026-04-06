@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Missions</h1><div class="small">Daily and collection goals that keep the platform competitive.</div></div>
+{% for mission in missions %}
+<div class="card">
+  <strong>{{ mission.title }}</strong>
+  <div>{{ mission.description }}</div>
+  <div class="small">Reward {{ mission.xp_reward }} XP · Status: {{ 'Completed' if progress.get(mission.id) and progress.get(mission.id).completed else 'In progress' }}</div>
+</div>
+{% else %}<div class="card">No missions configured yet.</div>{% endfor %}
+{% endblock %}

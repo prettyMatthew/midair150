@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Notifications</h1><form method="post" action="{{ url_for('main.notifications_read_all') }}"><button class="secondary">Mark all read</button></form></div>
+{% for item in notifications %}
+<div class="card">
+  <div class="split"><strong>{{ item.title }}</strong><span class="pill">{{ item.kind }}</span></div>
+  <div>{{ item.body }}</div>
+  <div class="small">{{ item.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ 'Read' if item.is_read else 'Unread' }}</div>
+  <form method="post" action="{{ url_for('main.notifications_read', notification_id=item.id) }}">
+    <button>{{ 'Open' if item.target_url else 'Mark read' }}</button>
+  </form>
+</div>
+{% else %}<div class="card">No notifications yet.</div>{% endfor %}
+{% endblock %}

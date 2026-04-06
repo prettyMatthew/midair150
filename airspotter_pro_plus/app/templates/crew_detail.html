@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>{{ crew.name }}</h1><div class="small">Private crew page with shared roster and live team room.</div></div>
+<div class="card">{{ crew.description }}</div>
+<form method="post"><button>{% if current_user in crew.members %}Joined{% else %}Join crew{% endif %}</button></form>
+<div class="two-col">
+  <div class="card">
+    <div class="section-title"><h2>Members</h2><span>{{ crew.members|length }} total</span></div>
+    {% for member in crew.members %}<div class="list-row">{{ member.username }}</div>{% endfor %}
+  </div>
+  <div class="card">
+    <div class="section-title"><h2>Live crew chat</h2><span>Realtime team room</span></div>
+    <div id="crewMessages" class="stack"></div>
+    <div class="row"><input id="crewInput" placeholder="Share a meetup plan or aircraft callout"><button onclick="sendCrewMessage()">Send</button></div>
+  </div>
+</div>
+<script>
+const socket = io();
+socket.emit('join_crew', {crew_id: {{ crew.id }}});
+socket.on('crew_message', data => { if (data.crew_id !== {{ crew.id }}) return; const box=document.getElementById('crewMessages'); const el=document.createElement('div'); el.className='panel-note'; el.innerHTML=`<strong>${data.user}</strong><div>${data.body}</div>`; box.appendChild(el); });
+socket.on('system', data => { const box=document.getElementById('crewMessages'); const el=document.createElement('div'); el.className='small'; el.textContent=data.message; box.appendChild(el); });
+function sendCrewMessage(){ const input=document.getElementById('crewInput'); if(!input.value.trim()) return; socket.emit('crew_message', {crew_id: {{ crew.id }}, body: input.value}); input.value=''; }
+</script>
+{% endblock %}

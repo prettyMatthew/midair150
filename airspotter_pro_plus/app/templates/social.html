@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Live feed</h1><div class="small">Short posts for fast runway tips, heads-ups, and airport room chatter.</div></div>
+<form method="post" class="card">
+  <input name="airport" placeholder="Airport tag">
+  <textarea name="body" placeholder="Post a quick update"></textarea>
+  <button>Publish post</button>
+</form>
+{% for post in posts %}
+<div class="card">
+  <div class="split"><strong>@{{ post.user.username }}</strong><span class="pill">{{ post.airport or 'General' }}</span></div>
+  <div>{{ post.body }}</div>
+  <div class="small">{{ post.likes }} likes</div>
+  {% if current_user.is_authenticated and (current_user.id == post.user_id or current_user.is_admin) %}
+  <form method="post" action="{{ url_for('main.social_edit', post_id=post.id) }}">
+    <input name="airport" value="{{ post.airport }}">
+    <input name="body" value="{{ post.body }}">
+    <button>Update post</button>
+  </form>
+  <form method="post" action="{{ url_for('main.social_delete', post_id=post.id) }}"><button class="danger">Delete post</button></form>
+  {% endif %}
+</div>
+{% else %}<div class="card">No posts yet.</div>{% endfor %}
+{% endblock %}

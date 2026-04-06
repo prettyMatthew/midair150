@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Leaderboard</h1><div class="small">XP-first ranking for active contributors.</div></div>
+{% for user in users %}
+<div class="card">#{{ loop.index }} · <a href="{{ url_for('main.profile', username=user.username) }}">{{ user.username }}</a> · XP {{ user.xp }} · Lv {{ user.level }}</div>
+{% else %}<div class="card">No ranked users yet.</div>{% endfor %}
+{% endblock %}

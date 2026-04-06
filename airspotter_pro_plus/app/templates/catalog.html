@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Catalog</h1><div class="small">Collection tracking across aircraft, airlines, and liveries.</div></div>
+<div class="grid">
+  <div class="card"><h2>Aircraft collection</h2>{% for name,count in aircraft %}<div class="list-row">{{ name }}: {{ count }}</div>{% else %}<div>No aircraft logged yet.</div>{% endfor %}</div>
+  <div class="card"><h2>Airline collection</h2>{% for name,count in airlines %}<div class="list-row">{{ name }}: {{ count }}</div>{% else %}<div>No airlines logged yet.</div>{% endfor %}</div>
+  <div class="card"><h2>Livery collection</h2>{% for name,count in liveries %}<div class="list-row">{{ name }}: {{ count }}</div>{% else %}<div>No liveries logged yet.</div>{% endfor %}</div>
+</div>
+{% endblock %}

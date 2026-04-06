@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Calendar</h1><div class="small">Track airport events, special visitors, and your own spotting plan.</div></div>
+<form method="post" class="card">
+  <input name="title" placeholder="Event title">
+  <input name="airport" placeholder="Airport">
+  <input name="aircraft_type" placeholder="Aircraft type">
+  <label>Start</label><input type="datetime-local" name="starts_at" required>
+  <label>End</label><input type="datetime-local" name="ends_at">
+  <textarea name="note" placeholder="Notes"></textarea>
+  <button>Add event</button>
+</form>
+{% for event in events %}
+<div class="card"><strong>{{ event.title }}</strong><div>{{ event.airport }} · {{ event.aircraft_type }}</div><div class="small">{{ event.starts_at }} ~ {{ event.ends_at }}</div><div>{{ event.note }}</div></div>
+{% else %}<div class="card">No events yet.</div>{% endfor %}
+{% endblock %}

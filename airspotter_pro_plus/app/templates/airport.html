@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>{{ code }} airport room</h1><div class="small">{{ stats.today_uploads }} uploads today · {{ stats.active_chatters }} active chatters · {{ stats.total_videos }} total videos</div></div>
+<div class="two-col">
+  <div>
+    <div class="section-title"><h2>Recent clips</h2><span>Everything tagged to {{ code }}</span></div>
+    {% for video in videos %}<div class="card feed-card"><a class="card-title" href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div class="small">{{ video.aircraft_type }} · {{ video.airline }}</div></div>{% else %}<div class="card">No clips for this airport yet.</div>{% endfor %}
+  </div>
+  <div class="card">
+    <div class="section-title"><h2>Live room</h2><span>Airport-specific chat</span></div>
+    <div id="messages" class="stack">{% for chat in chats|reverse %}<div class="panel-note"><strong>{{ chat.user.username }}</strong><div>{{ chat.body }}</div></div>{% endfor %}</div>
+    {% if current_user.is_authenticated %}
+    <div class="row" style="margin-top:12px">
+      <input id="chatInput" placeholder="RWY 33L arrivals look great right now">
+      <button onclick="sendAirportMessage()">Send</button>
+    </div>
+    {% else %}<div class="small">Log in to join the airport room.</div>{% endif %}
+  </div>
+</div>
+<script>
+const socket = io();
+socket.emit('join_airport', {airport: '{{ code }}'});
+socket.on('airport_message', data => { if (data.airport !== '{{ code }}') return; const box=document.getElementById('messages'); const el=document.createElement('div'); el.className='panel-note'; el.innerHTML=`<strong>${data.user}</strong><div>${data.body}</div>`; box.appendChild(el); });
+socket.on('system', data => { const box=document.getElementById('messages'); if (!box) return; const el=document.createElement('div'); el.className='small'; el.textContent=data.message; box.appendChild(el); });
+function sendAirportMessage(){ const input=document.getElementById('chatInput'); if(!input || !input.value.trim()) return; socket.emit('airport_message', {airport:'{{ code }}', body: input.value}); input.value=''; }
+</script>
+{% endblock %}

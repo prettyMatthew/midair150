@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block content %}
+<div class="hero">
+  <div class="pagehead">
+    <div>
+      <h1>The global home for plane spotting clips, logs, and bragging rights.</h1>
+      <div class="small">Upload landings, collect rare frames, follow airport rooms, and compete on missions without losing the logbook feel.</div>
+    </div>
+    <div class="row">
+      <a class="btn" href="{{ url_for('videos.upload') }}">Upload video</a>
+      <a class="btn secondary" href="{{ url_for('main.leaderboard') }}">See leaderboard</a>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="pill">Video-first</span><span class="pill">Logbook stats</span><span class="pill">Live airport rooms</span><span class="pill">Mission system</span>
+  </div>
+</div>
+
+<div class="section-title"><h2>Fresh uploads</h2><span>Latest posts from the runway</span></div>
+<div class="grid">{% for video in latest_videos %}<div class="card feed-card"><div class="meta"><span class="pill">{{ video.airport or 'Unknown airport' }}</span><span class="pill">{{ video.aircraft_type or 'Unknown aircraft' }}</span></div><a class="card-title" href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div class="small">{{ video.airline or 'Independent upload' }} · {{ video.likes_count }} likes</div></div>{% else %}<div class="card">No uploads yet.</div>{% endfor %}</div>
+
+<div class="section-title"><h2>Popular now</h2><span>Most watched and most liked</span></div>
+<div class="grid">{% for video in popular_videos %}<div class="card feed-card"><a class="card-title" href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div class="meta"><span class="pill">{{ video.rarity }}</span><span class="pill">{{ video.views }} views</span><span class="pill">{{ video.likes_count }} likes</span></div><div class="small">{{ video.airport }} · {{ video.aircraft_type }}</div></div>{% else %}<div class="card">Nothing trending yet.</div>{% endfor %}</div>
+
+<div class="section-title"><h2>Recommended watchlist</h2><span>High-traffic picks for your next session</span></div>
+<div class="grid">{% for video in recommended %}<div class="card feed-card"><a class="card-title" href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div class="small">{{ video.airline or 'Unknown airline' }} · {{ video.airport or 'Unknown airport' }}</div></div>{% else %}<div class="card">Recommendations will appear here once the library grows.</div>{% endfor %}</div>
+
+<div class="section-title"><h2>Short feed</h2><span>Reddit-style live spotting chatter</span></div>
+<div class="grid">{% for post in latest_posts %}<div class="card feed-card"><div class="split"><strong>@{{ post.user.username }}</strong><span class="pill">{{ post.airport or 'No airport tag' }}</span></div><div>{{ post.body }}</div></div>{% else %}<div class="card">No micro-posts yet.</div>{% endfor %}</div>
+{% endblock %}

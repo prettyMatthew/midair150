@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Engine audio library</h1><div class="small">Upload reference sounds and build aircraft-specific sound comparisons.</div></div>
+<form method="post" enctype="multipart/form-data" class="card">
+  <input name="aircraft_type" placeholder="Aircraft type">
+  <input name="engine_type" placeholder="Engine family">
+  <textarea name="note" placeholder="Notes"></textarea>
+  <input type="file" name="audio_file">
+  <button>Add audio</button>
+</form>
+{% for row in rows %}
+<div class="card"><strong>{{ row.aircraft_type }}</strong><div>{{ row.engine_type }}</div><div class="small">{{ row.note }}</div><div>{{ row.audio_file }}</div></div>
+{% else %}<div class="card">No audio entries yet.</div>{% endfor %}
+{% endblock %}

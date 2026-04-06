@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Rare finds</h1><div class="small">Clips tagged Rare or Ultra Rare.</div></div>
+{% for video in videos %}
+<div class="card"><a href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div class="small">{{ video.rarity }}</div></div>
+{% else %}<div class="card">No rare uploads yet.</div>{% endfor %}
+{% endblock %}

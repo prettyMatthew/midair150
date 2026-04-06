@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Spotting points</h1><div class="small">Share field-tested positions with time windows, runway views, and access notes.</div></div>
+<form method="post" class="card">
+  <input name="airport" placeholder="Airport code">
+  <input name="title" placeholder="Point name">
+  <textarea name="location_note" placeholder="Where to stand and how to get there"></textarea>
+  <input name="best_time" placeholder="Best time of day">
+  <input name="runway_view" placeholder="Visible runway">
+  <textarea name="tips" placeholder="Useful tips"></textarea>
+  <button>Publish point</button>
+</form>
+{% for row in rows %}
+<div class="card"><strong>{{ row.airport }} · {{ row.title }}</strong><div>{{ row.location_note }}</div><div class="small">{{ row.best_time }} · {{ row.runway_view }} · {{ row.tips }}</div></div>
+{% else %}<div class="card">No spotting points yet.</div>{% endfor %}
+{% endblock %}

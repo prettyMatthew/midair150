@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Crews</h1><div class="small">Run team challenges, shared chats, and airport meetups without losing individual stats.</div></div>
+<form method="post" class="card">
+  <input name="name" placeholder="Crew name">
+  <textarea name="description" placeholder="What is this crew about?"></textarea>
+  <button>Create crew</button>
+</form>
+{% for crew in crews %}
+<div class="card"><a class="card-title" href="{{ url_for('main.crew_detail', crew_id=crew.id) }}">{{ crew.name }}</a><div>{{ crew.description }}</div><div class="small">{{ crew.members|length }} members</div></div>
+{% else %}<div class="card">No crews yet.</div>{% endfor %}
+{% endblock %}

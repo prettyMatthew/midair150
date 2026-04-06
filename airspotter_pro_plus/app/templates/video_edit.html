@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Edit video</h1><div class="small">Update the metadata without losing likes, comments, or stats.</div></div>
+<form method="post" enctype="multipart/form-data" class="card">
+  <input name="title" value="{{ video.title }}">
+  <textarea name="description">{{ video.description }}</textarea>
+  <div class="form-grid">
+    <div><input name="airport" value="{{ video.airport }}"></div>
+    <div><input name="runway" value="{{ video.runway }}"></div>
+    <div><input name="aircraft_type" value="{{ video.aircraft_type }}"></div>
+    <div><input name="airline" value="{{ video.airline }}"></div>
+    <div><input name="registration" value="{{ video.registration }}"></div>
+    <div><input name="livery" value="{{ video.livery }}"></div>
+    <div><input name="spotting_time" value="{{ video.spotting_time }}"></div>
+    <div><input name="tags" value="{{ video.tags }}"></div>
+  </div>
+  <label>New thumbnail</label><input type="file" name="thumbnail">
+  <div class="checkbox-grid">
+    <label class="inline"><input type="checkbox" name="slow_motion" {% if video.slow_motion %}checked{% endif %}> Slow motion</label>
+    <label class="inline"><input type="checkbox" name="landing_highlight" {% if video.landing_highlight %}checked{% endif %}> Landing highlight</label>
+    <label class="inline"><input type="checkbox" name="engine_sound_highlight" {% if video.engine_sound_highlight %}checked{% endif %}> Engine sound highlight</label>
+  </div>
+  <button>Save changes</button>
+</form>
+{% endblock %}

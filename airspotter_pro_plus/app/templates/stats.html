@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>My stats</h1><div class="small">Your personal spotting database, broken down by airframe, airport, and airline.</div></div>
+<div class="card"><strong>Total uploads</strong> {{ videos|length }}</div>
+<div class="grid">
+  <div class="card"><h3>Aircraft</h3>{% for k,v in aircraft_counter.items() %}<div class="list-row">{{ k }}: {{ v }}</div>{% else %}<div>No data yet.</div>{% endfor %}</div>
+  <div class="card"><h3>Airports</h3>{% for k,v in airport_counter.items() %}<div class="list-row">{{ k }}: {{ v }}</div>{% else %}<div>No data yet.</div>{% endfor %}</div>
+  <div class="card"><h3>Airlines</h3>{% for k,v in airline_counter.items() %}<div class="list-row">{{ k }}: {{ v }}</div>{% else %}<div>No data yet.</div>{% endfor %}</div>
+</div>
+{% endblock %}

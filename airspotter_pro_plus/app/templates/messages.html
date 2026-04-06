@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>Direct messages</h1><div class="small">Simple inbox for arranging meetups and sharing spotter tips.</div></div>
+<form method="post" class="card">
+  <input name="recipient" placeholder="Recipient username">
+  <textarea name="body" placeholder="Message"></textarea>
+  <button>Send message</button>
+</form>
+{% for dm in inbox %}
+<div class="card">
+  <div><strong>{{ dm.sender.username }}</strong> → <strong>{{ dm.recipient.username }}</strong></div>
+  <div>{{ dm.body }}</div>
+  <div class="small">{{ dm.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+</div>
+{% else %}<div class="card">No messages yet.</div>{% endfor %}
+{% endblock %}
